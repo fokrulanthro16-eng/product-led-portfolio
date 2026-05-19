@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #020617;
+  --foreground: #f1f5f9;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer utilities {
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #22d3ee 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-violet {
+    background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass card — kept for sections that use it explicitly */
+  .card-glass {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .card-glow-cyan {
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.15), 0 4px 24px rgba(6, 182, 212, 0.05);
+  }
+
+  .card-glow-violet {
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.15), 0 4px 24px rgba(139, 92, 246, 0.05);
+  }
+
+  .glow-blob-cyan {
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+  }
+
+  .glow-blob-violet {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+  }
+
+  .glow-blob-pink {
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.10) 0%, transparent 70%);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ─── Motion-safe animation utilities ───────────────────────────
+     All custom animations are opt-in via prefers-reduced-motion.
+     Uses only transform + opacity — fully GPU-composited.
+  ──────────────────────────────────────────────────────────────── */
+  .animate-drift       { /* static by default — motion applied below */ }
+  .animate-pulse-slow  { /* static by default — motion applied below */ }
+  .animate-orbit-slow  { /* static by default — motion applied below */ }
+  .animate-orbit-rev   { /* static by default — motion applied below */ }
+  .animate-scan-line   { /* static by default — motion applied below */ }
+}
+
+/* Keyframe definitions — pure transform/opacity, no layout or filter changes */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-9px); }
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.90; }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(0%);    opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateY(2600%); opacity: 0; }
+}
+
+/* Only apply motion when the user hasn't requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-drift      { animation: gentle-float 8s ease-in-out infinite; }
+  .animate-pulse-slow { animation: soft-pulse   3.6s ease-in-out infinite; }
+  .animate-orbit-slow { animation: orbit-spin   26s  linear    infinite; }
+  .animate-orbit-rev  { animation: orbit-spin   34s  linear    infinite reverse; }
+  .animate-scan-line  { animation: scan-line     7s   linear    infinite; }
+}
